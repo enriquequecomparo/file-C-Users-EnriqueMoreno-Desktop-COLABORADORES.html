@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quecomparo — Hazte Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-deep:   #061B33;
+    --blue-dark:   #0A2744;
+    --blue-mid:    #0E3A6E;
+    --blue-accent: #1560BD;
+    --blue-bright: #2B80FF;
+    --blue-glow:   rgba(43,128,255,0.18);
+    --yellow:      #F5C518;
+    --white:       #F0F5FF;
+    --gray:        #6B8BAE;
+    --border:      rgba(43,128,255,0.15);
+  }
+
+  body {
+    background: #03111F;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    padding: 20px;
+  }
+
+  .card {
+    width: 1080px;
+    max-width: 100%;
+    background: var(--blue-deep);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(21,96,189,0.25), 0 0 0 1px rgba(43,128,255,0.08);
+  }
+
+  /* Subtle grid background */
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(43,128,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(43,128,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glow blob top-right */
+  .glow {
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(43,128,255,0.14) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glow blob bottom-left */
+  .glow2 {
+    position: absolute;
+    bottom: -100px;
+    left: -60px;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(21,96,189,0.10) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Top accent bar */
+  .top-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue-accent), var(--blue-bright), var(--yellow));
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .inner {
+    padding: 56px 68px 48px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+
+  .logo-area { display: flex; flex-direction: column; gap: 5px; }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--blue-bright);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+  .logo span { color: var(--white); }
+
+  .tagline-small {
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .badge {
+    background: linear-gradient(135deg, var(--blue-accent), var(--blue-bright));
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding: 8px 20px;
+    align-self: flex-start;
+    box-shadow: 0 4px 20px rgba(43,128,255,0.35);
+  }
+
+  /* ── Hero ── */
+  .hero { margin-bottom: 46px; }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    color: var(--blue-bright);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--blue-bright);
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: 0.92;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+  }
+  .hero h1 em {
+    color: var(--blue-bright);
+    font-style: normal;
+  }
+
+  .hero-sub {
+    font-size: 15.5px;
+    color: var(--gray);
+    max-width: 540px;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── Stats ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-bottom: 46px;
+    border: 1px solid var(--border);
+  }
+
+  .stat {
+    background: var(--blue-dark);
+    padding: 26px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg, var(--blue-accent), var(--blue-bright));
+    animation: growLine 1.4s ease forwards;
+    animation-delay: calc(var(--i) * 0.2s);
+  }
+  @keyframes growLine { to { width: 100%; } }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 50px;
+    color: var(--blue-bright);
+    line-height: 1;
+    margin-bottom: 3px;
+    white-space: nowrap;
+  }
+
+  .stat-spacer {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+    visibility: hidden;
+    user-select: none;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* ── Steps ── */
+  .steps-title {
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 42px;
+  }
+
+  .step {
+    position: relative;
+    padding: 26px 22px;
+    border: 1px solid var(--border);
+    background: rgba(14,58,110,0.25);
+    transition: border-color 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .step:hover {
+    border-color: var(--blue-bright);
+    background: rgba(43,128,255,0.08);
+  }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px;
+    color: rgba(43,128,255,0.07);
+    line-height: 1;
+    position: absolute;
+    top: 8px; right: 14px;
+  }
+
+  .step-icon { font-size: 26px; margin-bottom: 12px; }
+
+  .step-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 19px;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+  }
+
+  .step-desc {
+    font-size: 12.5px;
+    color: var(--gray);
+    line-height: 1.55;
+  }
+
+  /* ── Services ── */
+  .services {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+  }
+
+  .service-tag {
+    background: rgba(14,58,110,0.4);
+    border: 1px solid var(--border);
+    color: #8AAFD4;
+    font-size: 11px;
+    padding: 7px 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: border-color 0.2s;
+  }
+  .service-tag:hover { border-color: var(--blue-bright); }
+
+  .service-tag.highlight {
+    background: linear-gradient(135deg, var(--blue-accent), var(--blue-bright));
+    color: #fff;
+    border-color: transparent;
+    font-weight: 700;
+    box-shadow: 0 2px 14px rgba(43,128,255,0.3);
+  }
+
+  /* ── CTA ── */
+  .cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .cta-left { display: flex; flex-direction: column; gap: 5px; }
+
+  .cta-question {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .cta-url {
+    font-size: 12px;
+    color: var(--blue-bright);
+    text-decoration: none;
+    letter-spacing: 1px;
+    opacity: 0.8;
+  }
+
+  .cta-buttons { display: flex; gap: 12px; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue-accent), var(--blue-bright));
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    padding: 15px 34px;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 24px rgba(43,128,255,0.4);
+    transition: opacity 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.88; box-shadow: 0 4px 32px rgba(43,128,255,0.6); }
+
+  .btn-secondary {
+    border: 1px solid rgba(43,128,255,0.3);
+    color: var(--gray);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    padding: 15px 26px;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--blue-bright); color: var(--white); }
+
+  /* ── Bottom strip ── */
+  .bottom-strip {
+    background: rgba(6,27,51,0.9);
+    padding: 14px 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 2;
+  }
+
+  .bottom-text {
+    font-size: 11px;
+    color: #3A5A80;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .langs { display: flex; gap: 8px; font-size: 17px; }
+
+  /* ── Animations ── */
+  .inner > * {
+    animation: fadeUp 0.55s ease both;
+  }
+  .header       { animation-delay: 0.05s; }
+  .hero         { animation-delay: 0.12s; }
+  .stats        { animation-delay: 0.20s; }
+  .steps-title  { animation-delay: 0.28s; }
+  .steps        { animation-delay: 0.32s; }
+  .services     { animation-delay: 0.40s; }
+  .cta-row      { animation-delay: 0.46s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="glow"></div>
+  <div class="glow2"></div>
+  <div class="top-bar"></div>
+
+  <div class="inner">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-area">
+        <div class="logo">que<span>comparo</span>.es</div>
+        <div class="tagline-small">Asesoría Energética · Programa B2B Partner</div>
+      </div>
+      <div class="badge">PROGRAMA PARTNER 2025</div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-eyebrow">Para agentes inmobiliarios y profesionales del sector</div>
+      <h1>Gana dinero<br>ofreciendo lo que<br>tus clientes <em>necesitan</em></h1>
+      <p class="hero-sub">Gestionamos los suministros de luz y gas de tus clientes de forma totalmente gratuita para ellos. Tú recibes una comisión por cada contrato firmado — sin hacer nada extra.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat" style="--i:0">
+        <div class="stat-spacer">·</div>
+        <div class="stat-num">+500</div>
+        <div class="stat-label">Colaboradores activos</div>
+      </div>
+      <div class="stat" style="--i:1">
+        <div style="font-size:11px; color:var(--gray); text-transform:uppercase; letter-spacing:2px; margin-bottom:2px;">hasta</div>
+        <div class="stat-num">50€</div>
+        <div class="stat-label">Por contrato firmado</div>
+      </div>
+      <div class="stat" style="--i:2">
+        <div class="stat-spacer">·</div>
+        <div class="stat-num">+50</div>
+        <div class="stat-label">Comercializadoras partner</div>
+      </div>
+    </div>
+
+    <!-- Steps -->
+    <div class="steps-title">Comisiona en 3 pasos</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">🤝</div>
+        <div class="step-name">Recomiéndanos</div>
+        <div class="step-desc">Deriva a tus clientes cuando necesiten gestionar la luz o el gas: compraventa, alquiler, cambio de titular, segunda residencia...</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">⚡</div>
+        <div class="step-name">Nosotros gestionamos</div>
+        <div class="step-desc">Contactamos a tu cliente y lo gestionamos todo directamente con él. Sin call centers, trato 100% personalizado.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">💰</div>
+        <div class="step-name">Cobra tu comisión</div>
+        <div class="step-desc">Recibes entre 30€ y 50€ por cada contrato de luz o gas firmado, de forma recurrente a final de mes.</div>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <div class="services">
+      <div class="service-tag highlight">⚡ Luz</div>
+      <div class="service-tag highlight">🔥 Gas</div>
+      <div class="service-tag">🚨 Alarmas</div>
+      <div class="service-tag">📋 Trámites</div>
+      <div class="service-tag">🌍 Clientes Extranjeros</div>
+      <div class="service-tag">🏡 Segunda Residencia</div>
+      <div class="service-tag">🔄 Cambio de Titular</div>
+      <div class="service-tag">⬆️ Alta de Suministros</div>
+      <div class="service-tag">🏘️ Compraventa</div>
+      <div class="service-tag">🔑 Alquiler</div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-row">
+      <div class="cta-left">
+        <div class="cta-question">¿Te interesa? Únete hoy mismo.</div>
+        <a href="https://www.quecomparo.es/registro-nuevos-colaboradores/" class="cta-url">quecomparo.es/registro-nuevos-colaboradores</a>
+      </div>
+      <div class="cta-buttons">
+        <a href="https://www.quecomparo.es/registro-nuevos-colaboradores/" class="btn-primary">Hazte Partner →</a>
+        <a href="https://www.quecomparo.es/" class="btn-secondary">Ver más info</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom strip -->
+  <div class="bottom-strip">
+    <div class="bottom-text">quecomparo.es · enrique.moreno@quecomparo.es · +34 623 369 666</div>
+    <div class="langs">🇪🇸 🇬🇧 🇫🇷 🇲🇦 🇩🇪</div>
+  </div>
+</div>
+</body>
+</html>
